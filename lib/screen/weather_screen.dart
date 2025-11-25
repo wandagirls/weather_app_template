@@ -64,14 +64,39 @@ class _WeatherScreenState extends State<WeatherScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.lightGreen.shade400,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(_weather?.cityName ?? "lodaing city..."),
+            Text(
+              _weather?.cityName ?? "lodaing city...",
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: 'ChangaOne',
+                fontSize: 30,
+                fontWeight: FontWeight.bold
+              ),
+            ),
+            SizedBox(height: 30),
             Lottie.asset('assets/rainy.json'),
-            Text('${_weather?.tempaerature.floor()}°C'),
-            Text(_weather?.mainCondition ?? ""),
+            SizedBox(height: 30),
+            Text(
+              '${_weather?.tempaerature.floor()}°C',
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: 'ChangaOne',
+                fontSize: 30,
+              ),
+            ),
+            Text(
+              _weather?.mainCondition ?? "",
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: 'ChangaOne',
+                fontSize: 30,
+              ),
+            ),
           ],
         ),
       ),
